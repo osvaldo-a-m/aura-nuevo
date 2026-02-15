@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="description" content="Sistema POS para Aura Store - Gestión de Ventas e Inventario">
+  <meta name="theme-color" content="#8b5cf6">
+
+  <!-- Performance Hints -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>POS Admin - Aura Store</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pos.css">
+  <link rel="stylesheet" href="css/performance.css">
+</head>
+
+<body>
+
+  <div class="pos-layout">
+
+    <!-- ==========================================
+         HEADER
+         ========================================== -->
+    <header class="pos-header">
+      <div>
+        <h1>✨ Aura Store - Admin</h1>
+        <p style="color: var(--color-text-muted); margin-top: var(--space-2);">Sistema de Gestión</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: var(--space-4);">
+        <a href="inventario.html" class="btn btn-secondary" style="text-decoration: none;">
+          📦 Inventario
+        </a>
+        <a href="ventas.html" class="btn btn-primary" style="text-decoration: none;">
+          📊 Reportes
+        </a>
+        <div class="connection-status" id="connection-status">
+          <span class="status-dot"></span>
+          <span id="status-text">Conectando...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         ÁREA PRINCIPAL
+         ========================================== -->
+    <main class="pos-main">
+
+      <!-- SECCIÓN DE VENTAS -->
+      <section class="ventas-section">
+        <h2 class="section-title">💰 Nueva Venta</h2>
+
+        <div class="buscar-producto-input">
+          <input type="text" id="buscar-producto" class="input"
+            placeholder="Buscar producto por nombre o escanear código de barras..." autocomplete="off">
+          <div id="producto-suggestions" class="producto-suggestions hidden"></div>
+        </div>
+
+        <p style="color: var(--color-text-muted); font-size: var(--text-sm);">
+          💡 <strong>Tip:</strong> Escanea un código de barras o escribe el nombre del producto para agregarlo al
+          carrito.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- ==========================================
+         CARRITO (SIDEBAR)
+         ========================================== -->
+    <aside class="pos-cart">
+      <div class="cart-header">
+        <h2>🛒 Carrito de Venta</h2>
+      </div>
+
+      <div class="cart-items" id="cart-items">
+        <div class="cart-empty">
+          <p style="font-size: var(--text-3xl); margin-bottom: var(--space-2);">🛍️</p>
+          <p>No hay productos en el carrito</p>
+          <p style="font-size: var(--text-xs); margin-top: var(--space-2);">Escanea o busca productos para agregar</p>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        <p class="cart-total-label">Total a Pagar</p>
+        <p class="cart-total-amount" id="cart-total">$0.00</p>
+      </div>
+
+      <div class="cart-actions">
+        <button id="btn-finalizar-venta" class="btn btn-success" disabled>
+          ✅ Finalizar Venta
+        </button>
+        <button id="btn-limpiar-carrito" class="btn btn-secondary" disabled>
+          🗑️ Limpiar Carrito
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ==========================================
+       SCRIPTS
+       ======================================== -->
+  <!-- Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Configuración y Módulos -->
+  <script src="config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/database.js"></script>
+  <script src="js/barcode-scanner.js"></script>
+  <script src="js/pedidos.js"></script>
+  <script src="js/pos.js"></script>
+
+
+</body>
+
+</html>

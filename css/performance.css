@@ -1,0 +1,459 @@
+/**
+ * Performance & Tablet Optimizations
+ * ===================================
+ * Optimized for Samsung Galaxy Tab A 2016 (1280x800 landscape)
+ * and other devices. Focus on performance, touch targets, and responsiveness.
+ */
+
+/* ==========================================
+   PERFORMANCE OPTIMIZATIONS
+   ========================================== */
+
+/* Hardware Acceleration for Smooth Scrolling */
+* {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    /* Enable GPU acceleration */
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Optimize Scrolling Performance */
+.pos-main,
+.inventario-section,
+.ventas-section {
+    /* Use CSS containment for better performance */
+    contain: layout style paint;
+    will-change: scroll-position;
+}
+
+/* Smooth Scrolling with Hardware Acceleration */
+.pos-main {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* Optimize Animations */
+@media (prefers-reduced-motion: no-preference) {
+    * {
+        transition-duration: 0.15s;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
+
+/* Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================
+   TABLET OPTIMIZATIONS (1280x800 Landscape)
+   ========================================== */
+
+/* Samsung Galaxy Tab A 2016 - Primary Target */
+@media (min-width: 1024px) and (max-width: 1366px) and (orientation: landscape) {
+
+    /* Optimize Layout for Tablet */
+    .pos-layout {
+        grid-template-columns: 1fr 400px;
+        padding: var(--space-4);
+        gap: var(--space-4);
+    }
+
+    /* Larger Touch Targets */
+    .btn {
+        min-height: 48px;
+        min-width: 48px;
+        padding: var(--space-3) var(--space-5);
+        font-size: var(--text-base);
+    }
+
+    .btn-icon {
+        min-width: 48px;
+        min-height: 48px;
+        font-size: 1.25rem;
+    }
+
+    /* Optimize Header for Tablet */
+    .pos-header {
+        padding: var(--space-4);
+    }
+
+    .pos-header h1 {
+        font-size: var(--text-2xl);
+    }
+
+    /* Optimize Form Inputs */
+    .input,
+    .select {
+        min-height: 48px;
+        font-size: var(--text-base);
+        padding: var(--space-3) var(--space-4);
+    }
+
+    /* Optimize Table for Horizontal Scrolling */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 100%;
+    }
+
+    th,
+    td {
+        padding: var(--space-3) var(--space-4);
+        font-size: var(--text-base);
+    }
+
+    /* Optimize Product Grid */
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: var(--space-3);
+    }
+
+    /* Optimize Cart Panel */
+    .pos-cart {
+        width: 400px;
+    }
+}
+
+/* ==========================================
+   TOUCH OPTIMIZATIONS
+   ========================================== */
+
+/* Increase Touch Target Sizes */
+button,
+a,
+input,
+select,
+textarea {
+    min-height: 44px;
+    touch-action: manipulation;
+}
+
+/* Prevent Double-Tap Zoom */
+button,
+a {
+    touch-action: manipulation;
+}
+
+/* Optimize Input Fields for Touch */
+input[type="number"],
+input[type="text"],
+input[type="search"] {
+    font-size: 16px;
+    /* Prevents zoom on iOS */
+}
+
+/* Larger Spacing Between Interactive Elements */
+.btn+.btn {
+    margin-left: var(--space-3);
+}
+
+/* ==========================================
+   RESPONSIVE TYPOGRAPHY
+   ========================================== */
+
+/* Base Font Size for Tablets */
+@media (min-width: 768px) and (max-width: 1366px) {
+    :root {
+        --text-base: 1rem;
+        --text-sm: 0.9375rem;
+        --text-lg: 1.125rem;
+        --text-xl: 1.3125rem;
+        --text-2xl: 1.625rem;
+    }
+}
+
+/* Improve Readability */
+body {
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    line-height: 1.3;
+}
+
+/* ==========================================
+   TABLE OPTIMIZATIONS
+   ========================================== */
+
+/* Optimize Table Scrolling */
+.table-container {
+    position: relative;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+}
+
+/* Sticky Table Headers */
+thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-surface);
+}
+
+/* Optimize Table Cells */
+td,
+th {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Improve Table Performance */
+table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* ==========================================
+   IMAGE OPTIMIZATIONS
+   ========================================== */
+
+/* Product Images */
+img[src*="placeholder"],
+img[src*="openfoodfacts"],
+img[src*="upcitemdb"] {
+    object-fit: cover;
+    background: var(--color-bg-secondary);
+}
+
+/* Prevent Layout Shift */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================
+   MEMORY OPTIMIZATIONS
+   ========================================== */
+
+/* Limit Rendering for Off-Screen Content */
+.product-item:not(:visible) {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 200px;
+}
+
+/* Optimize Long Lists */
+.table-container tbody tr {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 60px;
+}
+
+/* ==========================================
+   LANDSCAPE MODE SPECIFIC
+   ========================================== */
+
+@media (orientation: landscape) {
+
+    /* Optimize Vertical Space */
+    .pos-header {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .pos-main {
+        max-height: calc(100vh - 120px);
+    }
+
+    /* Compact Form Layout */
+    .form-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+/* ==========================================
+   PORTRAIT MODE (Fallback)
+   ========================================== */
+
+@media (orientation: portrait) {
+    .pos-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+    }
+
+    .pos-cart {
+        grid-column: 1;
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   SMALL TABLETS & LARGE PHONES
+   ========================================== */
+
+@media (min-width: 640px) and (max-width: 1023px) {
+    .pos-layout {
+        grid-template-columns: 1fr;
+        padding: var(--space-3);
+    }
+
+    .pos-cart {
+        width: 100%;
+    }
+
+    .btn {
+        min-height: 44px;
+        font-size: var(--text-sm);
+    }
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATIONS
+   ========================================== */
+
+@media (max-width: 639px) {
+    .pos-layout {
+        grid-template-columns: 1fr;
+        padding: var(--space-2);
+        gap: var(--space-3);
+    }
+
+    .pos-header {
+        flex-direction: column;
+        gap: var(--space-3);
+        text-align: center;
+    }
+
+    .pos-header h1 {
+        font-size: var(--text-xl);
+    }
+
+    .btn {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    table {
+        font-size: var(--text-sm);
+    }
+
+    th,
+    td {
+        padding: var(--space-2);
+    }
+}
+
+/* ==========================================
+   PERFORMANCE HINTS
+   ========================================== */
+
+/* Optimize Rendering for Frequently Changed Elements */
+.notification,
+.modal,
+.dropdown {
+    will-change: transform, opacity;
+}
+
+/* Remove will-change after animation */
+.notification:not(.show),
+.modal:not(.show),
+.dropdown:not(.show) {
+    will-change: auto;
+}
+
+/* ==========================================
+   ACCESSIBILITY IMPROVEMENTS
+   ========================================== */
+
+/* Focus Visible for Keyboard Navigation */
+*:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Larger Focus Indicators for Touch */
+@media (pointer: coarse) {
+    *:focus-visible {
+        outline-width: 3px;
+        outline-offset: 3px;
+    }
+}
+
+/* ==========================================
+   PRINT OPTIMIZATIONS
+   ========================================== */
+
+@media print {
+
+    .pos-header,
+    .pos-cart,
+    .btn,
+    .connection-status {
+        display: none !important;
+    }
+
+    .pos-main {
+        max-height: none;
+        overflow: visible;
+    }
+
+    table {
+        page-break-inside: avoid;
+    }
+}
+
+/* ==========================================
+   CHROME-SPECIFIC OPTIMIZATIONS
+   ========================================== */
+
+/* Optimize Scrollbar for Chrome */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-light);
+}
+
+/* Optimize Selection */
+::selection {
+    background: var(--color-primary);
+    color: white;
+}
+
+::-moz-selection {
+    background: var(--color-primary);
+    color: white;
+}
